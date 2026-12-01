@@ -64,7 +64,7 @@ export default function DepartmentsPage() {
       <div className="mt-6 border-t border-current/10 pt-4"><p className="text-sm text-muted mb-3">Editing and deactivation are unavailable while these features are being connected.</p><div className="flex flex-wrap gap-2"><Button variant="secondary" disabled>Edit department</Button><Button variant="danger" disabled>Deactivate department</Button></div></div>
     </Modal>
     <Modal open={createOpen && canCreate} onOpenChange={(open) => { if (!submitting.current) setCreateOpen(open); }} title="Create department" description="Add a new department to the university directory.">
-      <DepartmentForm onSubmit={createDepartment} onCancel={() => { if (!submitting.current) setCreateOpen(false); }} loading={creation.isPending || submitting.current} error={createError} />
+      <DepartmentForm onSubmit={createDepartment} onCancel={() => { if (!submitting.current) setCreateOpen(true); }} loading={creation.isPending || submitting.current} error={createError} />
     </Modal>
   </div>;
 }
